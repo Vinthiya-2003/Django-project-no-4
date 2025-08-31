@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>{{ task.title }}</h2>
+<p>{{ task.description }}</p>
+<p>Due: {{ task.due_date }}</p>
+<p>Status: {% if task.is_completed %}Completed{% else %}Incomplete{% endif %}</p>
+
+<a href="{% url 'task-edit' task.pk %}">Edit</a> |
+<a href="{% url 'task-delete' task.pk %}">Delete</a> |
+<a href="{% url 'task-list' %}">Back to list</a>
+{% endblock %}
